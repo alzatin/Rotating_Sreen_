@@ -146,8 +146,8 @@
         },
         {
           "atomType": "Export",
-          "x": 0.8046,
-          "y": 0.8244,
+          "x": 0.8067,
+          "y": 0.8006,
           "uniqueID": "id-130",
           "ioValues": [
             {
@@ -169,14 +169,14 @@
             },
             {
               "name": "Part Name",
-              "ioValue": "Gear",
-              "currentEquation": "Gear"
+              "ioValue": "Gear-2in",
+              "currentEquation": "Gear-2in"
             }
           ],
           "type": "STEP",
           "resolution": 96,
           "importIndex": 0,
-          "partName": "Gear"
+          "partName": "Gear-2in"
         },
         {
           "atomType": "Output",
@@ -511,8 +511,8 @@
             },
             {
               "name": "height",
-              "ioValue": 3,
-              "currentEquation": "3"
+              "ioValue": 2,
+              "currentEquation": "2"
             }
           ]
         }
