@@ -145,8 +145,8 @@
         },
         {
           "atomType": "Export",
-          "x": 0.8179,
-          "y": 0.8095,
+          "x": 0.8214,
+          "y": 0.8452,
           "uniqueID": "id-130",
           "ioValues": [
             {
@@ -168,14 +168,14 @@
             },
             {
               "name": "Part Name",
-              "ioValue": "Gear-2in",
-              "currentEquation": "Gear-2in"
+              "ioValue": "Gear-2in_bighole",
+              "currentEquation": "Gear-2in_bighole"
             }
           ],
           "type": "STEP",
           "resolution": 96,
           "importIndex": 0,
-          "partName": "Gear-2in"
+          "partName": "Gear-2in_bighole"
         },
         {
           "atomType": "Output",
