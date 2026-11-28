@@ -46,8 +46,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.0735,
-          "y": 0.7292,
+          "x": 0.0791,
+          "y": 0.7351,
           "uniqueID": "id-107",
           "ioValues": [
             {
@@ -130,8 +130,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.743,
-          "y": 0.7768,
+          "x": 0.7381,
+          "y": 0.7708,
           "uniqueID": "id-126",
           "ioValues": [
             {
@@ -143,6 +143,40 @@
               "ioValue": "__GEOMETRY_INPUT__"
             }
           ]
+        },
+        {
+          "atomType": "Export",
+          "x": 0.8046,
+          "y": 0.8244,
+          "uniqueID": "id-130",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "File Type",
+              "ioValue": "STEP",
+              "currentEquation": "STEP"
+            },
+            {
+              "name": "Resolution (dpi)",
+              "ioValue": 96
+            },
+            {
+              "name": "STL Tolerance",
+              "ioValue": 0.002
+            },
+            {
+              "name": "Part Name",
+              "ioValue": "Gear",
+              "currentEquation": "Gear"
+            }
+          ],
+          "type": "STEP",
+          "resolution": 96,
+          "importIndex": 0,
+          "partName": "Gear"
         },
         {
           "atomType": "Output",
@@ -302,8 +336,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.2458,
-          "y": 0.5446,
+          "x": 0.2472,
+          "y": 0.5476,
           "uniqueID": "id-67",
           "ioValues": [
             {
@@ -446,8 +480,8 @@
         },
         {
           "atomType": "Fusion",
-          "x": 0.6043,
-          "y": 0.2708,
+          "x": 0.605,
+          "y": 0.2738,
           "uniqueID": "id-90",
           "ioValues": [
             {
@@ -508,6 +542,11 @@
           "ap2Name": "remove",
           "ap1ID": "id-120",
           "ap2ID": "id-126"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-126",
+          "ap2ID": "id-130"
         },
         {
           "ap2Name": "retain",
