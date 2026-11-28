@@ -46,14 +46,13 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.0791,
-          "y": 0.7351,
+          "x": 0.0826,
+          "y": 0.7321,
           "uniqueID": "id-107",
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.15,
-              "currentEquation": ".15"
+              "ioValue": 0.15
             }
           ]
         },
@@ -146,8 +145,8 @@
         },
         {
           "atomType": "Export",
-          "x": 0.8067,
-          "y": 0.8006,
+          "x": 0.8179,
+          "y": 0.8095,
           "uniqueID": "id-130",
           "ioValues": [
             {
@@ -307,8 +306,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.1366,
-          "y": 0.4018,
+          "x": 0.145,
+          "y": 0.4167,
           "uniqueID": "id-60",
           "ioValues": [
             {
@@ -336,14 +335,14 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.2472,
-          "y": 0.5476,
+          "x": 0.2493,
+          "y": 0.5714,
           "uniqueID": "id-67",
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.278,
-              "currentEquation": "0.278"
+              "ioValue": 0.37,
+              "currentEquation": "0.37"
             }
           ]
         },
