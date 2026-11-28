@@ -28,8 +28,8 @@
       "allAtoms": [
         {
           "atomType": "Rectangle",
-          "x": 0.5581,
-          "y": 0.869,
+          "x": 0.5294,
+          "y": 0.756,
           "uniqueID": "id-100",
           "ioValues": [
             {
@@ -41,6 +41,106 @@
               "name": "y length",
               "ioValue": 3,
               "currentEquation": "3"
+            }
+          ]
+        },
+        {
+          "atomType": "Circle",
+          "x": 0.0735,
+          "y": 0.7292,
+          "uniqueID": "id-107",
+          "ioValues": [
+            {
+              "name": "diameter",
+              "ioValue": 0.15,
+              "currentEquation": ".15"
+            }
+          ]
+        },
+        {
+          "atomType": "Extrude",
+          "x": 0.18,
+          "y": 0.8363,
+          "uniqueID": "id-110",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "height",
+              "ioValue": 1,
+              "currentEquation": "1"
+            }
+          ]
+        },
+        {
+          "atomType": "Rotate",
+          "x": 0.2598,
+          "y": 0.8542,
+          "uniqueID": "id-114",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "x-axis degrees",
+              "ioValue": 90,
+              "currentEquation": "90"
+            },
+            {
+              "name": "y-axis degrees",
+              "ioValue": 90,
+              "currentEquation": "90"
+            },
+            {
+              "name": "z-axis degrees",
+              "ioValue": 90,
+              "currentEquation": "90"
+            }
+          ]
+        },
+        {
+          "atomType": "Move",
+          "x": 0.4559,
+          "y": 0.8899,
+          "uniqueID": "id-120",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "xDist",
+              "ioValue": -0.5,
+              "currentEquation": "-.5"
+            },
+            {
+              "name": "yDist",
+              "ioValue": 0,
+              "currentEquation": "0"
+            },
+            {
+              "name": "zDist",
+              "ioValue": 0.33,
+              "currentEquation": ".33"
+            }
+          ]
+        },
+        {
+          "atomType": "Difference",
+          "x": 0.743,
+          "y": 0.7768,
+          "uniqueID": "id-126",
+          "ioValues": [
+            {
+              "name": "retain",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "remove",
+              "ioValue": "__GEOMETRY_INPUT__"
             }
           ]
         },
@@ -173,8 +273,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.1968,
-          "y": 0.6488,
+          "x": 0.1366,
+          "y": 0.4018,
           "uniqueID": "id-60",
           "ioValues": [
             {
@@ -202,21 +302,21 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.2759,
-          "y": 0.8036,
+          "x": 0.2458,
+          "y": 0.5446,
           "uniqueID": "id-67",
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.25,
-              "currentEquation": "0.25"
+              "ioValue": 0.278,
+              "currentEquation": "0.278"
             }
           ]
         },
         {
           "atomType": "GitHubMolecule",
-          "x": 0.4538,
-          "y": 0.6399,
+          "x": 0.4559,
+          "y": 0.625,
           "uniqueID": "id-70",
           "name": "Offset_2D",
           "ioValues": [
@@ -226,7 +326,8 @@
             },
             {
               "name": "Offset",
-              "ioValue": 0.25
+              "ioValue": 0.125,
+              "currentEquation": "0.125"
             }
           ],
           "topLevel": false,
@@ -272,7 +373,7 @@
                 },
                 {
                   "name": "distance",
-                  "ioValue": 0.25
+                  "ioValue": 0.125
                 }
               ],
               "interpreterVersion": 1,
@@ -329,8 +430,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.6982,
-          "y": 0.6042,
+          "x": 0.6793,
+          "y": 0.4762,
           "uniqueID": "id-86",
           "ioValues": [
             {
@@ -389,6 +490,26 @@
           "ap2ID": "id-90"
         },
         {
+          "ap2Name": "geometry",
+          "ap1ID": "id-107",
+          "ap2ID": "id-110"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-110",
+          "ap2ID": "id-114"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-114",
+          "ap2ID": "id-120"
+        },
+        {
+          "ap2Name": "remove",
+          "ap1ID": "id-120",
+          "ap2ID": "id-126"
+        },
+        {
           "ap2Name": "retain",
           "ap1ID": "id-48",
           "ap2ID": "id-63"
@@ -432,6 +553,11 @@
           "ap2Name": "retain",
           "ap1ID": "id-90",
           "ap2ID": "id-86"
+        },
+        {
+          "ap2Name": "retain",
+          "ap1ID": "id-96",
+          "ap2ID": "id-126"
         },
         {
           "ap2Name": "number or geometry",
