@@ -1,13 +1,444 @@
 {
-    "atomType": "Molecule",
-    "x": 0,
-    "y": 0,
-    "uniqueID": "id-33",
-    "name": "Rotating_Sreen_",
-    "topLevel": true,
-    "allAtoms": [],
-    "allConnectors": [],
-    "unitsKey": "Inches",
-    "fileTypeVersion": 1,
-    "filetypeVersion": 1
+  "atomType": "Molecule",
+  "x": 0,
+  "y": 0,
+  "uniqueID": "id-33",
+  "name": "Rotating_Sreen_",
+  "topLevel": true,
+  "allAtoms": [
+    {
+      "atomType": "Output",
+      "x": 0.98,
+      "y": 0.5,
+      "uniqueID": "id-34",
+      "ioValues": [
+        {
+          "name": "number or geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        }
+      ]
+    },
+    {
+      "atomType": "Molecule",
+      "x": 0.2549,
+      "y": 0.497,
+      "uniqueID": "id-36",
+      "name": "Gear",
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Rectangle",
+          "x": 0.5553,
+          "y": 0.881,
+          "uniqueID": "id-100",
+          "ioValues": [
+            {
+              "name": "x length",
+              "ioValue": 0.25,
+              "currentEquation": ".25"
+            },
+            {
+              "name": "y length",
+              "ioValue": 5,
+              "currentEquation": "5"
+            }
+          ]
+        },
+        {
+          "atomType": "Output",
+          "x": 0.98,
+          "y": 0.5,
+          "uniqueID": "id-38",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "GitHubMolecule",
+          "x": 0.2864,
+          "y": 0.2173,
+          "uniqueID": "id-48",
+          "name": "Offset_2D",
+          "ioValues": [
+            {
+              "name": "2D_Shape",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Offset",
+              "ioValue": 0.25,
+              "currentEquation": "0.25"
+            }
+          ],
+          "topLevel": false,
+          "allAtoms": [
+            {
+              "atomType": "Output",
+              "x": 1,
+              "y": 0.5,
+              "uniqueID": "id-44",
+              "ioValues": [
+                {
+                  "name": "number or geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.1538,
+              "uniqueID": "id-45",
+              "name": "2D_Shape",
+              "type": "geometry",
+              "options": []
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.2462,
+              "uniqueID": "id-46",
+              "name": "Offset",
+              "options": []
+            },
+            {
+              "atomType": "Code",
+              "x": 0.5,
+              "y": 0.4,
+              "uniqueID": "id-47",
+              "ioValues": [
+                {
+                  "name": "shape",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "distance",
+                  "ioValue": 0.25
+                }
+              ],
+              "interpreterVersion": 1,
+              "code": "function run(shape: Assembly, distance: number = 1): Assembly {\n  const total = shape.leafCount();\n  let done = 0;\n  progress(`offsetting ${total} parts`);\n  return shape.onLeafs((leaf) => {\n    progress(`offsetting part ${done + 1}/${total}`);\n    leaf.geometry = leaf.geometry.offset(distance);\n    done++;\n    return leaf;\n  }) as Assembly;\n}",
+              "compiledCode": "\"use strict\";\nfunction run(shape, distance = 1) {\n    const total = shape.leafCount();\n    let done = 0;\n    progress(`offsetting ${total} parts`);\n    return shape.onLeafs((leaf) => {\n        progress(`offsetting part ${done + 1}/${total}`);\n        leaf.geometry = leaf.geometry.offset(distance);\n        done++;\n        return leaf;\n    });\n}\n"
+            }
+          ],
+          "allConnectors": [
+            {
+              "ap2Name": "shape",
+              "ap1ID": "id-45",
+              "ap2ID": "id-47"
+            },
+            {
+              "ap2Name": "distance",
+              "ap1ID": "id-46",
+              "ap2ID": "id-47"
+            },
+            {
+              "ap2Name": "number or geometry",
+              "ap1ID": "id-47",
+              "ap2ID": "id-44"
+            }
+          ],
+          "parentRepo": {
+            "contentURL": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/master/project.abundance?sanitize=true",
+            "dateCreated": "2026-03-27T21:44:37Z",
+            "dateModified": "739888",
+            "description": "Takes an input 2D shape and offsets from it to produce a new 2D shape which is larger or smaller",
+            "forks": 0,
+            "githubMoleculesUsed": [],
+            "html_url": "https://github.com/BarbourSmith/Offset_2D",
+            "lastFoundGit": "2026-11-28T18:23:39.115Z",
+            "likes": 0,
+            "owner": "BarbourSmith",
+            "pngURL": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/main/project.png",
+            "privateRepo": false,
+            "pullRequests": [],
+            "ranking": 3,
+            "readme": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/master/README.md?sanitize=true",
+            "searchField": "offset_2d barboursmith takes an input 2d shape and offsets from it to produce a new 2d shape which is larger or smaller ",
+            "svgURL": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/master/project.svg?sanitize=true",
+            "topMoleculeID": "",
+            "topics": [],
+            "userRanking": 0,
+            "userSetAsThumbnail": true,
+            "yyyy": 2026,
+            "repoName": "Offset_2D",
+            "isLocal": false
+          },
+          "unitsKey": "MM",
+          "fileTypeVersion": 1,
+          "lastReloadedFromGithubAt": 1795898429212
+        },
+        {
+          "atomType": "Circle",
+          "x": 0.1821,
+          "y": 0.6071,
+          "uniqueID": "id-60",
+          "ioValues": [
+            {
+              "name": "diameter",
+              "ioValue": 5,
+              "currentEquation": "5"
+            }
+          ]
+        },
+        {
+          "atomType": "Difference",
+          "x": 0.4433,
+          "y": 0.3601,
+          "uniqueID": "id-63",
+          "ioValues": [
+            {
+              "name": "retain",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "remove",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Circle",
+          "x": 0.2724,
+          "y": 0.8274,
+          "uniqueID": "id-67",
+          "ioValues": [
+            {
+              "name": "diameter",
+              "ioValue": 0.25,
+              "currentEquation": "0.25"
+            }
+          ]
+        },
+        {
+          "atomType": "GitHubMolecule",
+          "x": 0.4538,
+          "y": 0.6399,
+          "uniqueID": "id-70",
+          "name": "Offset_2D",
+          "ioValues": [
+            {
+              "name": "2D_Shape",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Offset",
+              "ioValue": 0.25
+            }
+          ],
+          "topLevel": false,
+          "allAtoms": [
+            {
+              "atomType": "Output",
+              "x": 1,
+              "y": 0.5,
+              "uniqueID": "id-71",
+              "ioValues": [
+                {
+                  "name": "number or geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.1538,
+              "uniqueID": "id-72",
+              "name": "2D_Shape",
+              "type": "geometry",
+              "options": []
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.2462,
+              "uniqueID": "id-73",
+              "name": "Offset",
+              "options": []
+            },
+            {
+              "atomType": "Code",
+              "x": 0.5,
+              "y": 0.4,
+              "uniqueID": "id-74",
+              "ioValues": [
+                {
+                  "name": "shape",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "distance",
+                  "ioValue": 0.25
+                }
+              ],
+              "interpreterVersion": 1,
+              "code": "function run(shape: Assembly, distance: number = 1): Assembly {\n  const total = shape.leafCount();\n  let done = 0;\n  progress(`offsetting ${total} parts`);\n  return shape.onLeafs((leaf) => {\n    progress(`offsetting part ${done + 1}/${total}`);\n    leaf.geometry = leaf.geometry.offset(distance);\n    done++;\n    return leaf;\n  }) as Assembly;\n}",
+              "compiledCode": "\"use strict\";\nfunction run(shape, distance = 1) {\n    const total = shape.leafCount();\n    let done = 0;\n    progress(`offsetting ${total} parts`);\n    return shape.onLeafs((leaf) => {\n        progress(`offsetting part ${done + 1}/${total}`);\n        leaf.geometry = leaf.geometry.offset(distance);\n        done++;\n        return leaf;\n    });\n}\n"
+            }
+          ],
+          "allConnectors": [
+            {
+              "ap2Name": "shape",
+              "ap1ID": "id-72",
+              "ap2ID": "id-74"
+            },
+            {
+              "ap2Name": "distance",
+              "ap1ID": "id-73",
+              "ap2ID": "id-74"
+            },
+            {
+              "ap2Name": "number or geometry",
+              "ap1ID": "id-74",
+              "ap2ID": "id-71"
+            }
+          ],
+          "parentRepo": {
+            "contentURL": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/master/project.abundance?sanitize=true",
+            "dateCreated": "2026-03-27T21:44:37Z",
+            "dateModified": "739888",
+            "description": "Takes an input 2D shape and offsets from it to produce a new 2D shape which is larger or smaller",
+            "forks": 0,
+            "githubMoleculesUsed": [],
+            "html_url": "https://github.com/BarbourSmith/Offset_2D",
+            "lastFoundGit": "2026-11-28T18:23:39.115Z",
+            "likes": 0,
+            "owner": "BarbourSmith",
+            "pngURL": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/main/project.png",
+            "privateRepo": false,
+            "pullRequests": [],
+            "ranking": 3,
+            "readme": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/master/README.md?sanitize=true",
+            "searchField": "offset_2d barboursmith takes an input 2d shape and offsets from it to produce a new 2d shape which is larger or smaller ",
+            "svgURL": "https://raw.githubusercontent.com/BarbourSmith/Offset_2D/master/project.svg?sanitize=true",
+            "topMoleculeID": "",
+            "topics": [],
+            "userRanking": 0,
+            "userSetAsThumbnail": true,
+            "yyyy": 2026,
+            "repoName": "Offset_2D",
+            "isLocal": false
+          },
+          "unitsKey": "MM",
+          "fileTypeVersion": 1,
+          "lastReloadedFromGithubAt": 1795898429212
+        },
+        {
+          "atomType": "Difference",
+          "x": 0.6982,
+          "y": 0.6042,
+          "uniqueID": "id-86",
+          "ioValues": [
+            {
+              "name": "retain",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "remove",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Fusion",
+          "x": 0.6043,
+          "y": 0.2708,
+          "uniqueID": "id-90",
+          "ioValues": [
+            {
+              "name": "Shape 1",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Shape2",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Shape3",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ],
+          "unionType": "Fusion"
+        },
+        {
+          "atomType": "Extrude",
+          "x": 0.7864,
+          "y": 0.5089,
+          "uniqueID": "id-96",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "height",
+              "ioValue": 5,
+              "currentEquation": "5"
+            }
+          ]
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "Shape 1",
+          "ap1ID": "id-100",
+          "ap2ID": "id-90"
+        },
+        {
+          "ap2Name": "retain",
+          "ap1ID": "id-48",
+          "ap2ID": "id-63"
+        },
+        {
+          "ap2Name": "2D_Shape",
+          "ap1ID": "id-60",
+          "ap2ID": "id-48"
+        },
+        {
+          "ap2Name": "remove",
+          "ap1ID": "id-60",
+          "ap2ID": "id-63"
+        },
+        {
+          "ap2Name": "Shape2",
+          "ap1ID": "id-63",
+          "ap2ID": "id-90"
+        },
+        {
+          "ap2Name": "2D_Shape",
+          "ap1ID": "id-67",
+          "ap2ID": "id-70"
+        },
+        {
+          "ap2Name": "remove",
+          "ap1ID": "id-67",
+          "ap2ID": "id-86"
+        },
+        {
+          "ap2Name": "Shape3",
+          "ap1ID": "id-70",
+          "ap2ID": "id-90"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-86",
+          "ap2ID": "id-96"
+        },
+        {
+          "ap2Name": "retain",
+          "ap1ID": "id-90",
+          "ap2ID": "id-86"
+        }
+      ],
+      "fileTypeVersion": 1
+    }
+  ],
+  "allConnectors": [],
+  "unitsKey": "Inches",
+  "fileTypeVersion": 1,
+  "filetypeVersion": 1
 }
