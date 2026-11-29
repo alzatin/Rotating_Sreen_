@@ -714,8 +714,8 @@
         },
         {
           "atomType": "Fusion",
-          "x": 0.8186,
-          "y": 0.5,
+          "x": 0.7955,
+          "y": 0.4167,
           "uniqueID": "id-252",
           "ioValues": [
             {
@@ -725,14 +725,18 @@
             {
               "name": "Shape2",
               "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Shape3",
+              "ioValue": "__GEOMETRY_INPUT__"
             }
           ],
           "unionType": "Fusion"
         },
         {
           "atomType": "Extrude",
-          "x": 0.5896,
-          "y": 0.881,
+          "x": 0.5441,
+          "y": 0.8006,
           "uniqueID": "id-258",
           "ioValues": [
             {
@@ -747,21 +751,9 @@
           ]
         },
         {
-          "atomType": "Circle",
-          "x": 0.4902,
-          "y": 0.8423,
-          "uniqueID": "id-262",
-          "ioValues": [
-            {
-              "name": "diameter",
-              "ioValue": 0
-            }
-          ]
-        },
-        {
           "atomType": "GitHubMolecule",
-          "x": 0.8473,
-          "y": 0.247,
+          "x": 0.848,
+          "y": 0.2381,
           "uniqueID": "id-265",
           "name": "selected.Fillet",
           "ioValues": [
@@ -818,8 +810,8 @@
               "options": [],
               "selectedEdgeData": {
                 "0": [
-                  11,
-                  0
+                  0,
+                  13
                 ]
               }
             },
@@ -1094,8 +1086,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.8676,
-          "y": 0.7321,
+          "x": 0.8221,
+          "y": 0.7351,
           "uniqueID": "id-312",
           "ioValues": [
             {
@@ -1123,8 +1115,8 @@
         },
         {
           "atomType": "Extrude",
-          "x": 0.381,
-          "y": 0.875,
+          "x": 0.3277,
+          "y": 0.8542,
           "uniqueID": "id-319",
           "ioValues": [
             {
@@ -1137,6 +1129,65 @@
               "currentEquation": ".5"
             }
           ]
+        },
+        {
+          "atomType": "Move",
+          "x": 0.4195,
+          "y": 0.8482,
+          "uniqueID": "id-323",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "xDist",
+              "ioValue": 0
+            },
+            {
+              "name": "yDist",
+              "ioValue": 0
+            },
+            {
+              "name": "zDist",
+              "ioValue": 1.6,
+              "currentEquation": "1.6"
+            }
+          ]
+        },
+        {
+          "atomType": "Export",
+          "x": 0.8971,
+          "y": 0.4792,
+          "uniqueID": "id-330",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "File Type",
+              "ioValue": "STEP",
+              "currentEquation": "STEP"
+            },
+            {
+              "name": "Resolution (dpi)",
+              "ioValue": 96
+            },
+            {
+              "name": "STL Tolerance",
+              "ioValue": 0.002
+            },
+            {
+              "name": "Part Name",
+              "ioValue": "Molecule",
+              "currentEquation": "Molecule"
+            }
+          ],
+          "type": null,
+          "resolution": 96,
+          "importIndex": 0,
+          "partName": "Molecule"
         }
       ],
       "allConnectors": [
@@ -1247,8 +1298,23 @@
         },
         {
           "ap2Name": "geometry",
+          "ap1ID": "id-312",
+          "ap2ID": "id-330"
+        },
+        {
+          "ap2Name": "geometry",
           "ap1ID": "id-316",
           "ap2ID": "id-319"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-319",
+          "ap2ID": "id-323"
+        },
+        {
+          "ap2Name": "Shape3",
+          "ap1ID": "id-323",
+          "ap2ID": "id-252"
         }
       ],
       "fileTypeVersion": 1
