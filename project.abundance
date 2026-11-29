@@ -41,8 +41,8 @@
         },
         {
           "atomType": "GitHubMolecule",
-          "x": 0.3116,
-          "y": 0.2798,
+          "x": 0.3158,
+          "y": 0.3006,
           "uniqueID": "id-148",
           "name": "Offset_2D",
           "ioValues": [
@@ -714,8 +714,8 @@
         },
         {
           "atomType": "Fusion",
-          "x": 0.8158,
-          "y": 0.5149,
+          "x": 0.8186,
+          "y": 0.5,
           "uniqueID": "id-252",
           "ioValues": [
             {
@@ -757,6 +757,310 @@
               "ioValue": 0
             }
           ]
+        },
+        {
+          "atomType": "GitHubMolecule",
+          "x": 0.8473,
+          "y": 0.247,
+          "uniqueID": "id-265",
+          "name": "selected.Fillet",
+          "ioValues": [
+            {
+              "name": "shape",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "radius",
+              "ioValue": 0.03125
+            }
+          ],
+          "topLevel": false,
+          "allAtoms": [
+            {
+              "atomType": "Output",
+              "x": 1,
+              "y": 0.5,
+              "uniqueID": "id-266",
+              "ioValues": [
+                {
+                  "name": "number or geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            },
+            {
+              "atomType": "Code",
+              "x": 0.3,
+              "y": 0.6,
+              "uniqueID": "id-267",
+              "ioValues": [
+                {
+                  "name": "toFillet",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "radius",
+                  "ioValue": 0.03125
+                }
+              ],
+              "interpreterVersion": 1,
+              "code": "function run(toFillet: Assembly, radius: number) {\n  return toFillet.onLeafs((leaf) => {\n    if (leaf.geometry instanceof replicad.Drawing || !replicad.isShape3D(leaf.geometry)) {\n      return leaf;\n    }\n    if (leaf.selection?.part) {\n      leaf.geometry = leaf.geometry.fillet(radius)\n      return leaf;\n    }\n    // else apply only to filtered faces and edges\n    let edgesToFillet: replicad.Edge[] = []\n    if (leaf.selection?.faces) {\n      leaf.selection.faces.forEach((faceIndex) => {\n        edgesToFillet.push(...leaf.geometry.faces[faceIndex].edges)\n      });\n    }\n    console.log(edgesToFillet)\n    console.log(\"intermediate\")\n    console.log(leaf.selection)\n    if (leaf.selection?.edges) {\n      edgesToFillet.push(...leaf.selection.edges.map((index) => leaf.geometry.edges[index]))\n    }\n    if (edgesToFillet.length == 0) {\n      return leaf;\n    }\n    edgesToFillet = edgesToFillet.filter((e) => e != null)\n    if (edgesToFillet.length == 0) {\n      return leaf.geometry\n    }\n    console.log(edgesToFillet)\n    leaf.geometry = leaf.geometry.fillet(radius, (e) => { return e.inList(edgesToFillet.map((e) => e.clone())) })\n    return leaf;\n  })\n}",
+              "compiledCode": "\"use strict\";\nfunction run(toFillet, radius) {\n    return toFillet.onLeafs((leaf) => {\n        if (leaf.geometry instanceof replicad.Drawing || !replicad.isShape3D(leaf.geometry)) {\n            return leaf;\n        }\n        if (leaf.selection?.part) {\n            leaf.geometry = leaf.geometry.fillet(radius);\n            return leaf;\n        }\n        // else apply only to filtered faces and edges\n        let edgesToFillet = [];\n        if (leaf.selection?.faces) {\n            leaf.selection.faces.forEach((faceIndex) => {\n                edgesToFillet.push(...leaf.geometry.faces[faceIndex].edges);\n            });\n        }\n        console.log(edgesToFillet);\n        console.log(\"intermediate\");\n        console.log(leaf.selection);\n        if (leaf.selection?.edges) {\n            edgesToFillet.push(...leaf.selection.edges.map((index) => leaf.geometry.edges[index]));\n        }\n        if (edgesToFillet.length == 0) {\n            return leaf;\n        }\n        edgesToFillet = edgesToFillet.filter((e) => e != null);\n        if (edgesToFillet.length == 0) {\n            return leaf.geometry;\n        }\n        console.log(edgesToFillet);\n        leaf.geometry = leaf.geometry.fillet(radius, (e) => { return e.inList(edgesToFillet.map((e) => e.clone())); });\n        return leaf;\n    });\n}\n"
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.1538,
+              "uniqueID": "id-268",
+              "name": "shape",
+              "type": "edgeselect",
+              "options": [],
+              "selectedEdgeData": {
+                "0": [
+                  11,
+                  0
+                ]
+              }
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.2462,
+              "uniqueID": "id-269",
+              "name": "radius",
+              "options": []
+            },
+            {
+              "atomType": "GitHubMolecule",
+              "x": 0.5,
+              "y": 0.5,
+              "uniqueID": "id-270",
+              "name": "select.Clear",
+              "ioValues": [
+                {
+                  "name": "selection",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "clearEdges",
+                  "ioValue": 10
+                },
+                {
+                  "name": "clearFaces",
+                  "ioValue": false
+                },
+                {
+                  "name": "clearParts",
+                  "ioValue": false
+                }
+              ],
+              "topLevel": false,
+              "allAtoms": [
+                {
+                  "atomType": "Output",
+                  "x": 1,
+                  "y": 0.5,
+                  "uniqueID": "id-271",
+                  "ioValues": [
+                    {
+                      "name": "number or geometry",
+                      "ioValue": "__GEOMETRY_INPUT__"
+                    }
+                  ]
+                },
+                {
+                  "atomType": "Code",
+                  "x": 0.4,
+                  "y": 0.7,
+                  "uniqueID": "id-272",
+                  "ioValues": [
+                    {
+                      "name": "selection",
+                      "ioValue": "__GEOMETRY_INPUT__"
+                    },
+                    {
+                      "name": "clearFaces",
+                      "ioValue": false
+                    },
+                    {
+                      "name": "clearEdges",
+                      "ioValue": 10
+                    },
+                    {
+                      "name": "clearParts",
+                      "ioValue": false
+                    }
+                  ],
+                  "interpreterVersion": 1,
+                  "code": "function run(selection: Assembly, clearFaces: boolean, clearEdges: boolean, clearParts: boolean) {\n  return selection.onLeafs((leaf) => {\n    if (leaf.selection) {\n      if (clearFaces) leaf.selection.faces = []\n      if (clearEdges) leaf.selection.edges = []\n      if (clearParts) leaf.selection.part = false;\n    }\n    return leaf;\n  })?.skipDisjointPostprocess()\n}",
+                  "compiledCode": "\"use strict\";\nfunction run(selection, clearFaces, clearEdges, clearParts) {\n    return selection.onLeafs((leaf) => {\n        if (leaf.selection) {\n            if (clearFaces)\n                leaf.selection.faces = [];\n            if (clearEdges)\n                leaf.selection.edges = [];\n            if (clearParts)\n                leaf.selection.part = false;\n        }\n        return leaf;\n    })?.skipDisjointPostprocess();\n}\n"
+                },
+                {
+                  "atomType": "Input",
+                  "x": 0.0254,
+                  "y": 0.1538,
+                  "uniqueID": "id-273",
+                  "name": "selection",
+                  "type": "geometry",
+                  "options": []
+                },
+                {
+                  "atomType": "Input",
+                  "x": 0.0254,
+                  "y": 0.2462,
+                  "uniqueID": "id-274",
+                  "name": "clearEdges",
+                  "type": "boolean",
+                  "options": []
+                },
+                {
+                  "atomType": "Input",
+                  "x": 0.0254,
+                  "y": 0.3385,
+                  "uniqueID": "id-275",
+                  "name": "clearFaces",
+                  "type": "boolean",
+                  "options": []
+                },
+                {
+                  "atomType": "Input",
+                  "x": 0.0254,
+                  "y": 0.4308,
+                  "uniqueID": "id-276",
+                  "name": "clearParts",
+                  "type": "boolean",
+                  "options": []
+                }
+              ],
+              "allConnectors": [
+                {
+                  "ap2Name": "number or geometry",
+                  "ap1ID": "id-272",
+                  "ap2ID": "id-271"
+                },
+                {
+                  "ap2Name": "selection",
+                  "ap1ID": "id-273",
+                  "ap2ID": "id-272"
+                },
+                {
+                  "ap2Name": "clearEdges",
+                  "ap1ID": "id-274",
+                  "ap2ID": "id-272"
+                },
+                {
+                  "ap2Name": "clearFaces",
+                  "ap1ID": "id-275",
+                  "ap2ID": "id-272"
+                },
+                {
+                  "ap2Name": "clearParts",
+                  "ap1ID": "id-276",
+                  "ap2ID": "id-272"
+                }
+              ],
+              "parentRepo": {
+                "lastFoundGit": "2026-10-12T18:23:38.928Z",
+                "privateRepo": false,
+                "repoName": "select.Clear",
+                "dateCreated": "2026-08-20T19:02:54Z",
+                "likes": 0,
+                "pngURL": "https://raw.githubusercontent.com/tristan-huber/select.Clear/master/project.png?sanitize=true",
+                "readme": "https://raw.githubusercontent.com/tristan-huber/select.Clear/master/README.md?sanitize=true",
+                "yyyy": 2026,
+                "topMoleculeID": "",
+                "userRanking": 0,
+                "userSetAsThumbnail": false,
+                "githubMoleculesUsed": [],
+                "html_url": "https://github.com/tristan-huber/select.Clear",
+                "topics": [
+                  "abundance-tool"
+                ],
+                "pullRequests": [],
+                "forks": 0,
+                "dateModified": "2026-09-03T20:46:51Z",
+                "ranking": 2,
+                "searchField": "select.clear tristan-huber clears selections on the input assembly. booleans control whether you clear edge selection, clear face selection, or clear part selection, or all of the above. abundance-tool",
+                "owner": "tristan-huber",
+                "description": "clears selections on the input assembly. Booleans control whether you clear edge selection, clear face selection, or clear part selection, or all of the above.",
+                "contentURL": "https://raw.githubusercontent.com/tristan-huber/select.Clear/master/project.abundance?sanitize=true",
+                "svgURL": "https://raw.githubusercontent.com/tristan-huber/select.Clear/master/project.svg?sanitize=true",
+                "isLocal": false
+              },
+              "unitsKey": "Unitless",
+              "fileTypeVersion": 1,
+              "lastReloadedFromGithubAt": 1791834204755
+            }
+          ],
+          "allConnectors": [
+            {
+              "ap2Name": "selection",
+              "ap1ID": "id-267",
+              "ap2ID": "id-270"
+            },
+            {
+              "ap2Name": "toFillet",
+              "ap1ID": "id-268",
+              "ap2ID": "id-267"
+            },
+            {
+              "ap2Name": "radius",
+              "ap1ID": "id-269",
+              "ap2ID": "id-267"
+            },
+            {
+              "ap2Name": "number or geometry",
+              "ap1ID": "id-270",
+              "ap2ID": "id-266"
+            }
+          ],
+          "parentRepo": {
+            "contentURL": "https://raw.githubusercontent.com/tristan-huber/selected.Fillet/master/project.abundance?sanitize=true",
+            "dateCreated": "2026-07-21T21:29:20Z",
+            "dateModified": "739901",
+            "description": "Fillet the only the selected edges of an assembly. You can also input face or sub-assembly selections, edges will be filleted if they meet any of the selection criteria, eg on a selected subassembly, on a selected face. Default fillets all edges.",
+            "forks": 0,
+            "githubMoleculesUsed": [
+              {
+                "owner": "tristan-huber",
+                "repoName": "select.Clear"
+              }
+            ],
+            "html_url": "https://github.com/tristan-huber/selected.Fillet",
+            "lastFoundGit": "2026-11-28T18:23:39.115Z",
+            "likes": 0,
+            "owner": "tristan-huber",
+            "pngURL": "https://raw.githubusercontent.com/tristan-huber/selected.Fillet/master/project.png?sanitize=true",
+            "privateRepo": false,
+            "projectInputs": [
+              {
+                "name": "shape",
+                "type": "edgeselect"
+              },
+              {
+                "name": "radius",
+                "type": "number"
+              }
+            ],
+            "pullRequests": [],
+            "ranking": 3,
+            "readme": "https://raw.githubusercontent.com/tristan-huber/selected.Fillet/master/README.md?sanitize=true",
+            "searchField": "selected.fillet tristan-huber fillet the only the selected edges of an assembly. you can also input face or sub-assembly selections, edges will be filleted if they meet any of the selection criteria, eg on a selected subassembly, on a selected face. default fillets all edges. abundance-tool",
+            "svgURL": "https://raw.githubusercontent.com/tristan-huber/selected.Fillet/master/project.svg?sanitize=true",
+            "topMoleculeID": "",
+            "topics": [
+              "abundance-tool"
+            ],
+            "userRanking": 0,
+            "userSetAsThumbnail": false,
+            "yyyy": 2026,
+            "repoName": "selected.Fillet",
+            "isLocal": false
+          },
+          "unitsKey": "Unitless",
+          "fileTypeVersion": 1,
+          "scaleToProjectUnits": true,
+          "lastReloadedFromGithubAt": 1795910972489
         }
       ],
       "allConnectors": [
@@ -779,6 +1083,11 @@
           "ap2Name": "retain",
           "ap1ID": "id-148",
           "ap2ID": "id-160"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-148",
+          "ap2ID": "id-258"
         },
         {
           "ap2Name": "geometry",
@@ -831,14 +1140,14 @@
           "ap2ID": "id-252"
         },
         {
-          "ap2Name": "geometry",
-          "ap1ID": "id-258",
-          "ap2ID": "id-246"
+          "ap2Name": "shape",
+          "ap1ID": "id-252",
+          "ap2ID": "id-265"
         },
         {
           "ap2Name": "geometry",
-          "ap1ID": "id-262",
-          "ap2ID": "id-258"
+          "ap1ID": "id-258",
+          "ap2ID": "id-246"
         }
       ],
       "fileTypeVersion": 1
