@@ -28,8 +28,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.1569,
-          "y": 0.2976,
+          "x": 0.1604,
+          "y": 0.2649,
           "uniqueID": "id-140",
           "ioValues": [
             {
@@ -189,8 +189,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.1331,
-          "y": 0.5387,
+          "x": 0.1366,
+          "y": 0.4881,
           "uniqueID": "id-168",
           "ioValues": [
             {
@@ -202,8 +202,8 @@
         },
         {
           "atomType": "Extrude",
-          "x": 0.3396,
-          "y": 0.628,
+          "x": 0.3487,
+          "y": 0.631,
           "uniqueID": "id-171",
           "ioValues": [
             {
@@ -212,8 +212,8 @@
             },
             {
               "name": "height",
-              "ioValue": 0.03125,
-              "currentEquation": "1/32"
+              "ioValue": 0.0625,
+              "currentEquation": "0.0625"
             }
           ]
         },
@@ -540,8 +540,8 @@
         },
         {
           "atomType": "GitHubMolecule",
-          "x": 0.3032,
-          "y": 0.503,
+          "x": 0.3039,
+          "y": 0.4762,
           "uniqueID": "id-222",
           "name": "Offset_2D",
           "ioValues": [
@@ -672,8 +672,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.6947,
-          "y": 0.6101,
+          "x": 0.6961,
+          "y": 0.6339,
           "uniqueID": "id-242",
           "ioValues": [
             {
@@ -1057,21 +1057,21 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.1723,
-          "y": 0.7619,
+          "x": 0.1807,
+          "y": 0.7798,
           "uniqueID": "id-305",
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.357,
-              "currentEquation": ".357"
+              "ioValue": 0.4,
+              "currentEquation": ".4"
             }
           ]
         },
         {
           "atomType": "Extrude",
-          "x": 0.2836,
-          "y": 0.6786,
+          "x": 0.4685,
+          "y": 0.7411,
           "uniqueID": "id-308",
           "ioValues": [
             {
@@ -1086,8 +1086,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.8144,
-          "y": 0.7351,
+          "x": 0.8277,
+          "y": 0.6696,
           "uniqueID": "id-312",
           "ioValues": [
             {
@@ -1102,14 +1102,14 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.2584,
-          "y": 0.875,
+          "x": 0.2633,
+          "y": 0.8958,
           "uniqueID": "id-316",
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.75,
-              "currentEquation": ".75"
+              "ioValue": 1.5,
+              "currentEquation": "1.5"
             }
           ]
         },
@@ -1125,15 +1125,15 @@
             },
             {
               "name": "height",
-              "ioValue": 0.5,
-              "currentEquation": ".5"
+              "ioValue": 0.25,
+              "currentEquation": "0.25"
             }
           ]
         },
         {
           "atomType": "Move",
-          "x": 0.4251,
-          "y": 0.8601,
+          "x": 0.4573,
+          "y": 0.878,
           "uniqueID": "id-323",
           "ioValues": [
             {
@@ -1150,15 +1150,15 @@
             },
             {
               "name": "zDist",
-              "ioValue": 1.3,
-              "currentEquation": "1.3"
+              "ioValue": 1.5,
+              "currentEquation": "1.5"
             }
           ]
         },
         {
           "atomType": "Export",
-          "x": 0.916,
-          "y": 0.4851,
+          "x": 0.9195,
+          "y": 0.4821,
           "uniqueID": "id-330",
           "ioValues": [
             {
@@ -1180,14 +1180,14 @@
             },
             {
               "name": "Part Name",
-              "ioValue": "housing2",
-              "currentEquation": "housing2"
+              "ioValue": "housing3",
+              "currentEquation": "housing3"
             }
           ],
           "type": null,
           "resolution": 96,
           "importIndex": 0,
-          "partName": "housing2"
+          "partName": "housing3"
         },
         {
           "atomType": "Circle",
@@ -1385,8 +1385,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.8102,
-          "y": 0.881,
+          "x": 0.8711,
+          "y": 0.7946,
           "uniqueID": "id-405",
           "ioValues": [
             {
@@ -1502,11 +1502,6 @@
           "ap2ID": "id-312"
         },
         {
-          "ap2Name": "number or geometry",
-          "ap1ID": "id-312",
-          "ap2ID": "id-138"
-        },
-        {
           "ap2Name": "retain",
           "ap1ID": "id-312",
           "ap2ID": "id-405"
@@ -1545,6 +1540,11 @@
           "ap2Name": "remove",
           "ap1ID": "id-401",
           "ap2ID": "id-405"
+        },
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-405",
+          "ap2ID": "id-138"
         },
         {
           "ap2Name": "geometry",
