@@ -2180,8 +2180,8 @@
     },
     {
       "atomType": "Assembly",
-      "x": 0.6982,
-      "y": 0.5089,
+      "x": 0.7276,
+      "y": 0.5387,
       "uniqueID": "id-415",
       "ioValues": [
         {
@@ -2208,8 +2208,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2283,
-      "y": 0.3363,
+      "x": 0.187,
+      "y": 0.2887,
       "uniqueID": "id-421",
       "name": "Motor-Gear",
       "topLevel": false,
@@ -2856,6 +2856,42 @@
           "currentEquation": "1.9"
         }
       ]
+    },
+    {
+      "atomType": "Add-BOM-Tag",
+      "x": 0.4258,
+      "y": 0.4435,
+      "uniqueID": "id-537",
+      "name": "Add BOM Tag",
+      "ioValues": [
+        {
+          "name": "geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "Item Name",
+          "ioValue": "Discoball motor",
+          "currentEquation": "Discoball motor"
+        },
+        {
+          "name": "Number Needed",
+          "ioValue": 1
+        },
+        {
+          "name": "Cost (USD)",
+          "ioValue": 15
+        },
+        {
+          "name": "Source Link",
+          "ioValue": ""
+        }
+      ],
+      "BOMitem": {
+        "BOMitemName": "Discoball motor",
+        "numberNeeded": 1,
+        "costUSD": 15,
+        "source": ""
+      }
     }
   ],
   "allConnectors": [
@@ -2865,9 +2901,9 @@
       "ap2ID": "id-415"
     },
     {
-      "ap2Name": "Shape2",
+      "ap2Name": "geometry",
       "ap1ID": "id-136",
-      "ap2ID": "id-523"
+      "ap2ID": "id-537"
     },
     {
       "ap2Name": "geometry",
@@ -2902,6 +2938,11 @@
     {
       "ap2Name": "Shape 1",
       "ap1ID": "id-531",
+      "ap2ID": "id-523"
+    },
+    {
+      "ap2Name": "Shape2",
+      "ap1ID": "id-537",
       "ap2ID": "id-523"
     }
   ],
