@@ -232,8 +232,8 @@
         },
         {
           "atomType": "GitHubMolecule",
-          "x": 0.7325,
-          "y": 0.2768,
+          "x": 0.7346,
+          "y": 0.2946,
           "uniqueID": "id-193",
           "name": "selected.Fillet",
           "ioValues": [
@@ -243,7 +243,8 @@
             },
             {
               "name": "radius",
-              "ioValue": 0.03125
+              "ioValue": 0.15,
+              "currentEquation": "0.15"
             }
           ],
           "topLevel": false,
@@ -272,7 +273,7 @@
                 },
                 {
                   "name": "radius",
-                  "ioValue": 0.03125
+                  "ioValue": 0.15
                 }
               ],
               "interpreterVersion": 1,
@@ -744,8 +745,8 @@
         },
         {
           "atomType": "GitHubMolecule",
-          "x": 0.8578,
-          "y": 0.2351,
+          "x": 0.8557,
+          "y": 0.2113,
           "uniqueID": "id-265",
           "name": "selected.Fillet",
           "ioValues": [
@@ -1146,8 +1147,8 @@
         },
         {
           "atomType": "Export",
-          "x": 0.9195,
-          "y": 0.4821,
+          "x": 0.9041,
+          "y": 0.4702,
           "uniqueID": "id-330",
           "ioValues": [
             {
@@ -1169,14 +1170,14 @@
             },
             {
               "name": "Part Name",
-              "ioValue": "housing3",
-              "currentEquation": "housing3"
+              "ioValue": "housing4",
+              "currentEquation": "housing4"
             }
           ],
           "type": null,
           "resolution": 96,
           "importIndex": 0,
-          "partName": "housing3"
+          "partName": "housing4"
         },
         {
           "atomType": "Circle",
@@ -1648,8 +1649,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2913,
-      "y": 0.6488,
+      "x": 0.2983,
+      "y": 0.628,
       "uniqueID": "id-36",
       "name": "Gear",
       "topLevel": false,
@@ -1788,14 +1789,14 @@
             },
             {
               "name": "Part Name",
-              "ioValue": "Gear-2in_bighole",
-              "currentEquation": "Gear-2in_bighole"
+              "ioValue": "Gear-3in_.395hole",
+              "currentEquation": "Gear-3in_.395hole"
             }
           ],
           "type": "STEP",
           "resolution": 96,
           "importIndex": 0,
-          "partName": "Gear-2in_bighole"
+          "partName": "Gear-3in_.395hole"
         },
         {
           "atomType": "Output",
@@ -1925,8 +1926,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.145,
-          "y": 0.4167,
+          "x": 0.1541,
+          "y": 0.4196,
           "uniqueID": "id-60",
           "ioValues": [
             {
@@ -1953,13 +1954,14 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.2493,
-          "y": 0.5714,
+          "x": 0.2458,
+          "y": 0.5774,
           "uniqueID": "id-67",
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.37
+              "ioValue": 0.395,
+              "currentEquation": "0.395"
             }
           ]
         },
@@ -2116,8 +2118,8 @@
         },
         {
           "atomType": "Extrude",
-          "x": 0.785,
-          "y": 0.4613,
+          "x": 0.7864,
+          "y": 0.4435,
           "uniqueID": "id-96",
           "ioValues": [
             {
@@ -2126,7 +2128,7 @@
             },
             {
               "name": "height",
-              "ioValue": 2
+              "ioValue": 3
             }
           ]
         }
