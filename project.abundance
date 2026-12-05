@@ -16,8 +16,8 @@
       "allAtoms": [
         {
           "atomType": "Export",
-          "x": 0.2912,
-          "y": 0.9226,
+          "x": 0.2885,
+          "y": 0.7887,
           "uniqueID": "id-1267",
           "ioValues": [
             {
@@ -39,14 +39,264 @@
             },
             {
               "name": "Part Name",
-              "ioValue": "housing_pin",
-              "currentEquation": "housing_pin"
+              "ioValue": "housing_pin2",
+              "currentEquation": "housing_pin2"
             }
           ],
           "type": "STEP",
           "resolution": 96,
           "importIndex": 0,
-          "partName": "housing_pin"
+          "partName": "housing_pin2"
+        },
+        {
+          "atomType": "GitHubMolecule",
+          "x": 0.227,
+          "y": 0.8571,
+          "uniqueID": "id-1288",
+          "name": "Scale",
+          "ioValues": [
+            {
+              "name": "Geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Scale Factor",
+              "ioValue": 0.9,
+              "currentEquation": "0.9"
+            }
+          ],
+          "topLevel": false,
+          "allAtoms": [
+            {
+              "atomType": "Output",
+              "x": 0.98,
+              "y": 0.5,
+              "uniqueID": "id-1278",
+              "ioValues": [
+                {
+                  "name": "number or geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.1538,
+              "uniqueID": "id-1279",
+              "name": "Geometry",
+              "type": "geometry",
+              "options": []
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0254,
+              "y": 0.2462,
+              "uniqueID": "id-1280",
+              "name": "Scale Factor",
+              "type": "number",
+              "options": []
+            },
+            {
+              "atomType": "Code",
+              "x": 0.5359,
+              "y": 0.6739,
+              "uniqueID": "id-1281",
+              "ioValues": [
+                {
+                  "name": "inputShape",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "scaleFactor",
+                  "ioValue": 0.9
+                }
+              ],
+              "interpreterVersion": 0,
+              "code": " \n      //Inputs:[inputShape, scaleFactor]\n      //This defines the molecules inputs and creates variables with the same names which can be referenced in the code\n      \n      //Takes the address and gets the shape from the library\n      let importedShape = library[inputShape]\n\n      let scaledShape = await Scale(inputShape, scaleFactor);\n      \n      \n      //Shapes stored in the library have tags, a color, a plane, and a bill of materials like this. We don't modify them here\n      let shape1 = {\n        geometry: [scaledShape],\n        tags: importedShape.tags,\n        color: importedShape.color,\n        plane: importedShape.plane,\n        bom: importedShape.bom\n      }\n      \n      return shape1\n      \n      \n      \n          /**\n          To Use the Code Atom, enter your inputs to the input list a.e Inputs:[shape, height]\n          If your input is connected to another atom with a replicad geometry you can access its geometry by looking up its ID in your library. a.e library[Input1].geometry[0] \n          Use any replicad available methods to modify your geometry. Learn more about all of the available methods at \n          https://replicad.xyz/docs/introapp/UserGuide.html \n          Return a replicad object that includes geometry, color, tags and plane. \n      \n      \n          Example Code Atom:\n      \n            Inputs:[shape, x];\n      \n            let finalShape = library[shape].geometry[0].clone.translate[x,0,0]\n      \n            return {geometry: finalShape, color: library[shape].color, plane: library[shape].plane, tags: library[shape].tags }\n      \n            - See more examples at _______ \n      \n      \n          */\n      "
+            },
+            {
+              "atomType": "Circle",
+              "x": 0.2832,
+              "y": 0.2764,
+              "uniqueID": "id-1282",
+              "ioValues": [
+                {
+                  "name": "diameter",
+                  "ioValue": 10
+                }
+              ]
+            },
+            {
+              "atomType": "Extrude",
+              "x": 0.4154,
+              "y": 0.2547,
+              "uniqueID": "id-1283",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "height",
+                  "ioValue": 10
+                }
+              ]
+            },
+            {
+              "atomType": "Code",
+              "x": 0.5148,
+              "y": 0.4534,
+              "uniqueID": "id-1284",
+              "ioValues": [
+                {
+                  "name": "inputShape",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "scaleFactor",
+                  "ioValue": 3
+                }
+              ],
+              "interpreterVersion": 0,
+              "code": " \n      //Inputs:[inputShape, scaleFactor]\n      //This defines the molecules inputs and creates variables with the same names which can be referenced in the code\n      \n      //Takes the address and gets the shape from the library\n      let importedShape = library[inputShape]\n\n      let scaledShape = await Scale(inputShape, scaleFactor);\n      \n      \n      //Shapes stored in the library have tags, a color, a plane, and a bill of materials like this. We don't modify them here\n      let shape1 = {\n        geometry: [scaledShape],\n        tags: importedShape.tags,\n        color: importedShape.color,\n        plane: importedShape.plane,\n        bom: importedShape.bom\n      }\n      \n      return shape1\n      \n      \n      \n          /**\n          To Use the Code Atom, enter your inputs to the input list a.e Inputs:[shape, height]\n          If your input is connected to another atom with a replicad geometry you can access its geometry by looking up its ID in your library. a.e library[Input1].geometry[0] \n          Use any replicad available methods to modify your geometry. Learn more about all of the available methods at \n          https://replicad.xyz/docs/introapp/UserGuide.html \n          Return a replicad object that includes geometry, color, tags and plane. \n      \n      \n          Example Code Atom:\n      \n            Inputs:[shape, x];\n      \n            let finalShape = library[shape].geometry[0].clone.translate[x,0,0]\n      \n            return {geometry: finalShape, color: library[shape].color, plane: library[shape].plane, tags: library[shape].tags }\n      \n            - See more examples at _______ \n      \n      \n          */\n      "
+            },
+            {
+              "atomType": "Assembly",
+              "x": 0.7304,
+              "y": 0.3727,
+              "uniqueID": "id-1285",
+              "ioValues": [
+                {
+                  "name": "makeDisjoint",
+                  "ioValue": true
+                },
+                {
+                  "name": "Shape 1",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "Shape 2",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "Shape3",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            },
+            {
+              "atomType": "Move",
+              "x": 0.6263,
+              "y": 0.2733,
+              "uniqueID": "id-1286",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "xDist",
+                  "ioValue": 0
+                },
+                {
+                  "name": "yDist",
+                  "ioValue": 30
+                },
+                {
+                  "name": "zDist",
+                  "ioValue": 0
+                }
+              ]
+            },
+            {
+              "atomType": "Readme",
+              "x": 0.8176,
+              "y": 0.2981,
+              "uniqueID": "id-1287",
+              "name": "README",
+              "ioValues": [
+                {
+                  "name": "value",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ],
+              "readMeText": "Readme text here",
+              "global": true
+            }
+          ],
+          "allConnectors": [
+            {
+              "ap2Name": "inputShape",
+              "ap1ID": "id-1279",
+              "ap2ID": "id-1281"
+            },
+            {
+              "ap2Name": "scaleFactor",
+              "ap1ID": "id-1280",
+              "ap2ID": "id-1281"
+            },
+            {
+              "ap2Name": "number or geometry",
+              "ap1ID": "id-1281",
+              "ap2ID": "id-1278"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-1282",
+              "ap2ID": "id-1283"
+            },
+            {
+              "ap2Name": "inputShape",
+              "ap1ID": "id-1283",
+              "ap2ID": "id-1284"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-1283",
+              "ap2ID": "id-1286"
+            },
+            {
+              "ap2Name": "Shape 1",
+              "ap1ID": "id-1284",
+              "ap2ID": "id-1285"
+            },
+            {
+              "ap2Name": "Shape 2",
+              "ap1ID": "id-1286",
+              "ap2ID": "id-1285"
+            }
+          ],
+          "parentRepo": {
+            "contentURL": "https://raw.githubusercontent.com/BarbourSmith/Scale/master/project.abundance?sanitize=true",
+            "dateCreated": "2025-06-26T17:06:11Z",
+            "dateModified": "2026-08-11T01:08:13Z",
+            "description": "Scales the input 2D or 3D geometry by the scale factor",
+            "forks": 1,
+            "githubMoleculesUsed": [],
+            "html_url": "https://github.com/BarbourSmith/Scale",
+            "lastFoundGit": "2026-12-05T18:23:38.836Z",
+            "likes": 0,
+            "owner": "BarbourSmith",
+            "pngURL": "https://raw.githubusercontent.com/BarbourSmith/Scale/master/project.png?sanitize=true",
+            "privateRepo": false,
+            "pullRequests": [],
+            "ranking": 3,
+            "readme": "https://raw.githubusercontent.com/BarbourSmith/Scale/master/README.md?sanitize=true",
+            "searchField": "scale barboursmith scales the input 2d or 3d geometry by the scale factor ",
+            "svgURL": "https://raw.githubusercontent.com/BarbourSmith/Scale/master/project.svg?sanitize=true",
+            "topMoleculeID": "",
+            "topics": [],
+            "userRanking": 0.2,
+            "userSetAsThumbnail": false,
+            "yyyy": 2025,
+            "repoName": "Scale",
+            "isLocal": false
+          },
+          "unitsKey": "Unitless",
+          "fileTypeVersion": 1,
+          "scaleToProjectUnits": true,
+          "lastReloadedFromGithubAt": 1796509057292
         },
         {
           "atomType": "Output",
@@ -1449,8 +1699,8 @@
         },
         {
           "atomType": "Fusion",
-          "x": 0.2459,
-          "y": 0.753,
+          "x": 0.2088,
+          "y": 0.5923,
           "uniqueID": "id-897",
           "ioValues": [
             {
@@ -1490,6 +1740,11 @@
         }
       ],
       "allConnectors": [
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-1288",
+          "ap2ID": "id-1267"
+        },
         {
           "ap2Name": "2D_Shape",
           "ap1ID": "id-140",
@@ -1651,9 +1906,9 @@
           "ap2ID": "id-897"
         },
         {
-          "ap2Name": "geometry",
+          "ap2Name": "Geometry",
           "ap1ID": "id-897",
-          "ap2ID": "id-1267"
+          "ap2ID": "id-1288"
         },
         {
           "ap2Name": "geometry",
