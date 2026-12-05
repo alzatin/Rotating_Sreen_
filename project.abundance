@@ -8,12 +8,46 @@
   "allAtoms": [
     {
       "atomType": "Molecule",
-      "x": 0.3137,
-      "y": 0.8869,
+      "x": 0.3169,
+      "y": 0.878,
       "uniqueID": "id-136",
       "name": "housing",
       "topLevel": false,
       "allAtoms": [
+        {
+          "atomType": "Export",
+          "x": 0.2912,
+          "y": 0.9226,
+          "uniqueID": "id-1267",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "File Type",
+              "ioValue": "STEP",
+              "currentEquation": "STEP"
+            },
+            {
+              "name": "Resolution (dpi)",
+              "ioValue": 96
+            },
+            {
+              "name": "STL Tolerance",
+              "ioValue": 0.002
+            },
+            {
+              "name": "Part Name",
+              "ioValue": "housing_pin",
+              "currentEquation": "housing_pin"
+            }
+          ],
+          "type": "STEP",
+          "resolution": 96,
+          "importIndex": 0,
+          "partName": "housing_pin"
+        },
         {
           "atomType": "Output",
           "x": 0.98,
@@ -40,8 +74,8 @@
         },
         {
           "atomType": "GitHubMolecule",
-          "x": 0.3158,
-          "y": 0.3006,
+          "x": 0.3007,
+          "y": 0.1935,
           "uniqueID": "id-148",
           "name": "Offset_2D",
           "ioValues": [
@@ -243,8 +277,7 @@
             },
             {
               "name": "radius",
-              "ioValue": 0.15,
-              "currentEquation": "0.15"
+              "ioValue": 0.15
             }
           ],
           "topLevel": false,
@@ -536,8 +569,8 @@
         },
         {
           "atomType": "GitHubMolecule",
-          "x": 0.3039,
-          "y": 0.4762,
+          "x": 0.2541,
+          "y": 0.4315,
           "uniqueID": "id-222",
           "name": "Offset_2D",
           "ioValues": [
@@ -1055,8 +1088,7 @@
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.38,
-              "currentEquation": "0.38"
+              "ioValue": 0.38
             }
           ]
         },
@@ -1072,15 +1104,15 @@
             },
             {
               "name": "height",
-              "ioValue": 2,
-              "currentEquation": "2"
+              "ioValue": 2.5,
+              "currentEquation": "2.5"
             }
           ]
         },
         {
           "atomType": "Difference",
-          "x": 0.7955,
-          "y": 0.7262,
+          "x": 0.7932,
+          "y": 0.7351,
           "uniqueID": "id-312",
           "ioValues": [
             {
@@ -1095,8 +1127,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.2703,
-          "y": 0.9375,
+          "x": 0.3365,
+          "y": 0.9196,
           "uniqueID": "id-316",
           "ioValues": [
             {
@@ -1107,8 +1139,8 @@
         },
         {
           "atomType": "Extrude",
-          "x": 0.3277,
-          "y": 0.8542,
+          "x": 0.3845,
+          "y": 0.8393,
           "uniqueID": "id-319",
           "ioValues": [
             {
@@ -1385,26 +1417,24 @@
         },
         {
           "atomType": "RegularPolygon",
-          "x": 0.0623,
-          "y": 0.8125,
+          "x": 0.0642,
+          "y": 0.8304,
           "uniqueID": "id-889",
           "ioValues": [
             {
               "name": "number of sides",
-              "ioValue": 6,
-              "currentEquation": "6"
+              "ioValue": 6
             },
             {
               "name": "diameter",
-              "ioValue": 0.58,
-              "currentEquation": ".58"
+              "ioValue": 0.58
             }
           ]
         },
         {
           "atomType": "Extrude",
-          "x": 0.1387,
-          "y": 0.8988,
+          "x": 0.1426,
+          "y": 0.9018,
           "uniqueID": "id-893",
           "ioValues": [
             {
@@ -1413,15 +1443,14 @@
             },
             {
               "name": "height",
-              "ioValue": 0.25,
-              "currentEquation": ".25"
+              "ioValue": 0.25
             }
           ]
         },
         {
           "atomType": "Fusion",
-          "x": 0.2521,
-          "y": 0.7679,
+          "x": 0.2459,
+          "y": 0.753,
           "uniqueID": "id-897",
           "ioValues": [
             {
@@ -1455,8 +1484,7 @@
             },
             {
               "name": "zDist",
-              "ioValue": 1.4,
-              "currentEquation": "1.4"
+              "ioValue": 1.4
             }
           ]
         }
@@ -1625,6 +1653,11 @@
         {
           "ap2Name": "geometry",
           "ap1ID": "id-897",
+          "ap2ID": "id-1267"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-897",
           "ap2ID": "id-903"
         },
         {
@@ -1649,16 +1682,16 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2983,
-      "y": 0.628,
+      "x": 0.2966,
+      "y": 0.5982,
       "uniqueID": "id-36",
       "name": "Gear",
       "topLevel": false,
       "allAtoms": [
         {
           "atomType": "Rectangle",
-          "x": 0.5294,
-          "y": 0.756,
+          "x": 0.5318,
+          "y": 0.7649,
           "uniqueID": "id-100",
           "ioValues": [
             {
@@ -1750,8 +1783,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.7381,
-          "y": 0.7708,
+          "x": 0.7466,
+          "y": 0.8304,
           "uniqueID": "id-126",
           "ioValues": [
             {
@@ -1926,8 +1959,8 @@
         },
         {
           "atomType": "Circle",
-          "x": 0.1541,
-          "y": 0.4196,
+          "x": 0.1588,
+          "y": 0.4435,
           "uniqueID": "id-60",
           "ioValues": [
             {
@@ -1960,8 +1993,7 @@
           "ioValues": [
             {
               "name": "diameter",
-              "ioValue": 0.395,
-              "currentEquation": "0.395"
+              "ioValue": 0.395
             }
           ]
         },
@@ -2081,8 +2113,8 @@
         },
         {
           "atomType": "Difference",
-          "x": 0.6793,
-          "y": 0.4762,
+          "x": 0.677,
+          "y": 0.5119,
           "uniqueID": "id-86",
           "ioValues": [
             {
@@ -2118,8 +2150,8 @@
         },
         {
           "atomType": "Extrude",
-          "x": 0.7864,
-          "y": 0.4435,
+          "x": 0.7892,
+          "y": 0.4375,
           "uniqueID": "id-96",
           "ioValues": [
             {
